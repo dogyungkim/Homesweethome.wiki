@@ -124,32 +124,6 @@ EventSource는 HTTP 요청으로 연결을 시작하기 때문에, 브라우저�
 
 Chrome 팀의 한 개발자에 따르면, 안타깝게도 EventSource가 **토큰을 네이티브하게 지원할 가능성은 거의 없다고 합니다.**
 
-
-# SSE Emitter
-
-- Java Spring 진영의 SSE 프로토콜을 구현하기 위한 Spring MVC 4.2부터 도입된 클래스입니다.
-
-## 2. 동작 원리 (Internal Workflow)
-`emitter.send(data)`를 호출했을 때, Spring 내부에서는 다음과 같은 일이 일어납니다.
-1.  **동기화 (Synchronization)**:
-    - 내부적으로 send()메서드는 동기화 처리가 되어 있습니다. 여러 스레드에서 동시에 메시지를 보내더라도 섞이지 않고 순차적으로 전송됩니다.
-2.  **데이터 직렬화**:
-    - `HttpMessageConverter`를 사용하여 Java 객체를 JSON 문자열 등으로 변환합니다.
-3.  **SSE 포맷팅**:
-    - 변환된 데이터를 `data: {JSON}\n\n` 형태의 표준 SSE 포맷으로 감쌉니다.
-4.  **전송 및 플러시 (Write & Flush)**:
-    - 데이터를 `ServletOutputStream`에 쓴 뒤, 즉시 **`flush()`**를 호출합니다.
-    - 일반적인 HTTP 응답은 버퍼가 찰 때까지 기다리지만, SSE는 실시간성이 생명이므로 즉시 내보냅니다.
-
-## 3. Handler 연결 시점 (Why Late Binding?)
-우리가 `new SseEmitter()`로 객체를 생성한 시점에는 아직 클라이언트와 연결되지 않은 상태입니다.
-1.  컨트롤러가 Emitter 객체를 **Return** 합니다.
-2.  Spring MVC의 `ResponseBodyEmitterReturnValueHandler`가 이 리턴값을 가로챕니다.
-3.  이때 실제 HTTP 응답(Response) 객체를 감싼 `Handler`를 Emitter에 주입(`initialize`)합니다.
-4.  이 시점부터 [send()] 메서드가 실제 네트워크 스트림에 데이터를 쏟아낼 수 있게 됩니다.
-
----
-
 ## 참조
 
 https://html.spec.whatwg.org/multipage/server-sent-events.html#server-sent-events
