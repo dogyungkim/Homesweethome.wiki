@@ -1,6 +1,6 @@
-# 🏠 Homesweethome Wiki
+# 🏠 Homesweethome Notification Wiki
 
-**Homesweethome** 프로젝트의 기술 문서, 성능 개선 사례, 그리고 학습한 개념들을 정리하는 공간입니다.
+**Homesweethome** 프로젝트의 알림 기능의 기술 문서, 성능 개선 사례, 그리고 학습한 개념들을 정리하는 공간입니다.
 
 ## 📚 문서 목차
 
