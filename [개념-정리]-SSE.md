@@ -7,7 +7,8 @@ SSE는 HTTP 표준(HTML5)의 일부로, 웹 서버가 클라이언트에게 단�
 
 WebSocket처럼 새로운 프로토콜을 도입하지 않고 **기존 HTTP 인프라를 그대로 활용**하면서도, 롱 폴링보다 훨씬 효율적인 **지속적 연결**을 제공합니다. 
 
-![1*ZOvd7h41rtYPVvxUcyP5Kw.png](attachment:82f72184-107a-4905-9a9b-81b58081963e:1ZOvd7h41rtYPVvxUcyP5Kw.png)
+<img width="1295" height="623" alt="1*ZOvd7h41rtYPVvxUcyP5Kw" src="https://github.com/user-attachments/assets/65d5d49e-e172-4d69-bf90-8863e8cbe734" />
+
 
 출처 : https://medium.com/deliveryherotechhub/what-is-server-sent-events-sse-and-how-to-implement-it-904938bffd73
 
