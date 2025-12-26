@@ -121,7 +121,7 @@ EventSource는 HTTP 요청으로 연결을 시작하기 때문에, 브라우저�
 
 현재로서 공식적으로 권장되는 방법은
 
-[**Yaffle의 EventSource](https://github.com/Yaffle/EventSource) 같은 서드파티 라이브러리를 사용하거나, 직접 EventSource 클라이언트를 구현하는 것**뿐입니다.
+[Yaffle의 EventSource](https://github.com/Yaffle/EventSource) 같은 서드파티 라이브러리를 사용하거나, 직접 EventSource 클라이언트를 구현하는 것**뿐입니다.
 
 Chrome 팀의 한 개발자에 따르면, 안타깝게도 EventSource가 **토큰을 네이티브하게 지원할 가능성은 거의 없다고 합니다.**
 

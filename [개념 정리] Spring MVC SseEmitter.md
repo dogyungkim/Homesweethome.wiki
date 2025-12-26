@@ -348,23 +348,8 @@ public void complete() {
 
 ---
 
-## 5. Best Practices & 주의사항
 
-1.  **리소스 해제 (Memory Leak 방지)**:
-    - `onCompletion`, `onTimeout`, `onError` 콜백을 반드시 구현하여 저장소(예: `ConcurrentHashMap`)에서 해당 Emitter 객체를 제거해야 합니다. 제거하지 않으면 메모리 부족(OOM)의 원인이 됩니다.
-2.  **Heartbeat 전송**:
-    - 프록시 서버(Nginx, L4)나 브라우저의 연결 끊김을 방지하기 위해 주기적으로 더미 데이터나 주석을 전송하여 연결이 살아있음을 알려야 합니다.
-3.  **적절한 타임아웃 설정**:
-    - 서버 리소스를 효율적으로 관리하기 위해 서비스 성격에 맞는 적절한 타임아웃을 설정하세요. 너무 길면 불필요한 연결이 유지될 수 있습니다.
-4.  **프록시 버퍼링 해제**:
-    - Nginx 등을 사용한다면 응답 헤더에 `X-Accel-Buffering: no`를 포함하거나 설정에서 버퍼링을 꺼야 실시간 전송이 가능합니다.
-5. **단일 Emitter에 대한 동시 send 주의**   
-    - 여러 스레드가 동시에 send()를 호출하면 writeLock 경합이 발생할 수 있습니다.
-    - 이벤트 큐잉 후 단일 전송 스레드에서 flush 하는 구조가 대규모 트래픽에 더 유리합니다.
----
-
-## SSE 메시지 변환 과정
-### 4. Sse의 데이터 변환
+## 5. Sse의 데이터 변환
 
 - SseEmitter의 `send()` 메서드는 `SseEventBuilder`를 인자로 받습니다.
 - Object 클래스를 인자로도 받는데 이는 내부에서 `send(event().data(object, mediaType))` 형태로 다시 매핑 됩니다.
