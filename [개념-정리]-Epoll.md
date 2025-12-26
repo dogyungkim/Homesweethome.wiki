@@ -156,12 +156,11 @@ epoll_ctl(epfd, EPOLL_CTL_ADD, sockfd, &ev);
 
 관찰하고 싶은 file descriptor(주로 소켓)를 등록, 수정, 삭제합니다.
 
-- **epoll 인스턴스(RB-Tree)**에 해당 FD를 등록(`EPOLL_CTL_ADD`)합니다.
+- **epoll 인스턴스**(RB-Tree)에 해당 FD를 등록(`EPOLL_CTL_ADD`)합니다.
 - 이때, **어떤 이벤트(READ, WRITE 등)를 감시할지**를 설정합니다.
 - epoll에 등록된 file descriptor들은 **epoll set 혹은 interest list(관심 리스트)** 라고 칭합니다.
 - 관심 리스트에 등록된 File Descriptor가 I/O에 대해 **준비(ready)가 되면, ready list 라고 칭합니다.**
 - 해당 FD에 실제 데이터가 도착하여 **인터럽트가 발생하면**, 해당 이벤트를 **Ready List**로 이동시킵니다.
-    - 하드웨어 인터럽트를 활용
 
 ### **Step 3: `epoll_wait(int epfd, struct epoll_event *events, int maxevents, int timeout)` - 이벤트 대기**
 
@@ -190,6 +189,8 @@ for (int i = 0; i < nfds; ++i) {
     // 실질적인 이벤트의 후속 처리를 여기서 함
 }
 ```
+
+> Epoll은 모든 FD 유형을 지원하지 않습니다. 소켓, 파이프, FIFO, inotify 등은 지원하나, 일반 파일(regular files)은 지원하지 않습니다.
 
 ## 5) Level Trigger(LT) vs Edge Trigger(ET)
 
