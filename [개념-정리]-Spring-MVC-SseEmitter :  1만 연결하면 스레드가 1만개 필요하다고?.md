@@ -1,6 +1,11 @@
-# SSE Emitter
+# SSE Emitter : 1만 연결하면 스레드가 1만개 필요하다고?
 
-`SseEmitter`는 Java Spring 진영에서 SSE(Server-Sent Events) 프로토콜을 구현하기 위해 Spring MVC 4.2부터 도입된 클래스입니다. 내부적으로 어떻게 데이터를 전송하고 연결을 유지하는지 심층 분석해 봅니다.
+`SseEmitter`는 Java Spring 진영에서 SSE(Server-Sent Events) 프로토콜을 구현하기 위해 Spring MVC 4.2부터 도입된 클래스입니다. 
+
+막연히 생각하기로는 연결을 유지해야하니 Spring MVC 환경에서는 스레드가 1만개 필요할 것 같았습니다.
+하지만 1만개의 스레드는 필요하지 않았습니다.
+
+내부적으로 어떻게 데이터를 전송하고 연결을 유지하는지 심층 분석해 봅니다.
 
 ## 1. **동작 흐름**
 
