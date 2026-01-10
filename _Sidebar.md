@@ -20,4 +20,4 @@
 * [[개념-정리]-Thread-2](%5B개념-정리%5D-Thread-2)
 * [[개념-정리]-Thread-3](%5B개념-정리%5D-Thread-3)
 * [[개념 정리] SSE](%5B개념-정리%5D-SSE)
-* [[개념 정리] Spring MVC SseEmitter : 1만 연결하면 스레드가 1만개 필요하다고?](%5B개념-정리%5D-Spring-MVC-SseEmitter%20:%20%201만%20연결하면%20스레드가%201만개%20필요하다고%3F)
+* [[개념 정리] Spring MVC SseEmitter : 1만 연결하면 스레드가 1만개 필요하다고?](%5B개념-정리%5D-Spring-MVC-SseEmitter%20:%201만%20연결하면%20스레드가%201만개%20필요하다고%3F)
