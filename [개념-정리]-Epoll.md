@@ -30,8 +30,8 @@
 
 > Linux 커널 소스에서 poll과 select의 정의를 직접 찾아봤다.
 
-> - [select 시스템 콜](https://github.com/torvalds/linux/blob/v4.10/fs/select.c#L634-L656)과 [do_select](https://github.com/torvalds/linux/blob/v4.10/fs/select.c#L404-L542)의 정의
-> - [poll 시스템 콜](https://github.com/torvalds/linux/blob/v4.10/fs/select.c#L1005-L1055)과 [do_poll](https://github.com/torvalds/linux/blob/v4.10/fs/select.c#L795-L879)의 정의
+> - [https://github.com/torvalds/linux/blob/v4.10/fs/select.c#L634-L656 select 시스템 콜]과 [https://github.com/torvalds/linux/blob/v4.10/fs/select.c#L404-L542 do_select]의 정의
+> - [https://github.com/torvalds/linux/blob/v4.10/fs/select.c#L1005-L1055 poll 시스템 콜]과 [https://github.com/torvalds/linux/blob/v4.10/fs/select.c#L795-L879 do_poll]의 정의
 
 > 이 둘은 많은 동일한 함수들을 호출한다. 
 
