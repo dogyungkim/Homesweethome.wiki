@@ -27,8 +27,8 @@
 * [\[개념 정리\] Thread 1](%5B개념-정리%5D-Thread-1)
 * [\[개념 정리\] Thread 2](%5B개념-정리%5D-Thread-2)
 * [\[개념 정리\] Thread 3](%5B개념-정리%5D-Thread-3)
-* [\[개념 정리\] SSE : SSE는 어떻게 연결을 유지할까?](%5B개념-정리%5D-SSE-:-SSE는-어떻게-연결을-유지할까%3F)
-* [\[개념 정리\] Spring MVC SseEmitter : 1만 연결하면 스레드가 1만개 필요하다고?](%5B개념-정리%5D-Spring-MVC-SseEmitter-:-1만-연결하면-스레드가-1만개-필요하다고%3F)
+* [[개념 정리] SSE : SSE는 어떻게 연결을 유지할까?](https://github.com/dogyungkim/Homesweethome/wiki/%5B%EA%B0%9C%EB%85%90-%EC%A0%95%EB%A6%AC%5D-SSE-:-SSE는-어떻게-연결을-유지할까%3F)
+* [[개념 정리] Spring MVC SseEmitter : 1만 연결하면 스레드가 1만개 필요하다고?](https://github.com/dogyungkim/Homesweethome/wiki/%5B%EA%B0%9C%EB%85%90-%EC%A0%95%EB%A6%AC%5D-Spring-MVC-SseEmitter-:-1만-연결하면-스레드가-1만개-필요하다고%3F)
 
 ---
 > *지속적으로 업데이트되는 기술 블로그형 위키입니다.*
