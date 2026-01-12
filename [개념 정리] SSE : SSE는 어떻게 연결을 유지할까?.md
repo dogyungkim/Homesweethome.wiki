@@ -1,3 +1,4 @@
+# What is SSE
 
 > Polling, Websocket과의 비교는 많은 곳에서 다루었기 때문에 넘어가겠습니다!
 > 

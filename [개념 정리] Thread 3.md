@@ -1,3 +1,4 @@
+# 유저 스레드(User Thread)와 커널 스레드(Kernel Thread)
 
 ## 1. 개요: 스레드가 가벼운 이유
 
