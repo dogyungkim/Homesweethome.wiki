@@ -1,17 +1,16 @@
-# What is Epoll?
 
-- 리눅스에서 I/O 이벤트를 효율적으로 처리하기 위한 메커니즘이다.
+- 리눅스에서 I/O 이벤트를 효율적으로 처리하기 위한 메커니즘입니다.
 
 ## select / poll
 
 초기의 I/O 멀티플렉싱 모델들은 **모든 파일 디스크립터(FD)를 하나씩 확인**하는 방식을 사용했습니다.
 
-> select/poll은 모든 Unix System에 호환 됩니다.
+> select/poll은 모든 Unix System에 호환됩니다.
 > 
 
 ### **Select**
 
-- **동작 방식**: 관찰 대상인 FD을 `fd_set`이라는 비트 배열에 설정하여 커널에 전달합니다. 커널은 이 배열을 순회하며 변화가 있는지 확인하고, 결과를 다시 유저 공간으로 복사해줍니다.
+- **동작 방식**: 관찰 대상인 FD을 `fd_set`이라는 비트 배열에 설정하여 커널에 전달합니다. 커널은 이 배열을 순회하며 변화가 있는지 확인하고, 결과를 다시 유저 공간으로 복사해 줍니다.
 - **단점**:
     1. **Iterative Check (O(N))**: 매번 모든 FD를 확인해야 하므로 등록된 FD 수가 늘어날수록 성능이 선형적으로 저하됩니다.
     2. **Data Copy**: 호출할 때마다 유저 공간과 커널 공간 사이에 `fd_set` 전체를 복사해야 하는 오버헤드가 큽니다.
@@ -26,30 +25,30 @@
 > ### Select와 Poll의 소소한 상식
 > Medium 블로그 글 발췌
 
-> **1. poll과 select는 근본적으로 같은 코드를 사용한다**
+> **1. poll과 select는 근본적으로 같은 코드를 사용합니다**
 
-> Linux 커널 소스에서 poll과 select의 정의를 직접 찾아봤다.
+> Linux 커널 소스에서 poll과 select의 정의를 직접 찾아보았습니다.
 
 > - [select 시스템 콜](https://github.com/torvalds/linux/blob/v4.10/fs/select.c#L634-L656)과 [do_select](https://github.com/torvalds/linux/blob/v4.10/fs/select.c#L404-L542)의 정의
 > - [poll 시스템 콜](https://github.com/torvalds/linux/blob/v4.10/fs/select.c#L1005-L1055)과 [do_poll](https://github.com/torvalds/linux/blob/v4.10/fs/select.c#L795-L879)의 정의
 
-> 이 둘은 많은 동일한 함수들을 호출한다. 
+> 이 둘은 많은 동일한 함수들을 호출합니다. 
 
-> **poll은 파일 디스크립터에 대해 더 다양한 결과를 반환한다는 것**이다. 
+> **poll은 파일 디스크립터에 대해 더 다양한 결과를 반환한다는 점**입니다. 
 
-> - 예를 들면 POLLRDNORM | POLLRDBAND | POLLIN | POLLHUP | POLLERR 같은 값들이다.
-> - 반면 **select는 단순히 “입력이 있다 / 출력이 가능하다 / 에러가 있다” 정도만 알려준다.**
+> - 예를 들면 POLLRDNORM | POLLRDBAND | POLLIN | POLLHUP | POLLERR 같은 값들입니다.
+> - 반면 **select는 단순히 “입력이 있다 / 출력이 가능하다 / 에러가 있다” 정도만 알려줍니다.**
 
-> select는 poll이 제공하는 더 상세한 결과들(예: POLLWRBAND)을 **일반적인 “쓸 수 있다”라는 정보로 변환**한다. 
+> select는 poll이 제공하는 더 상세한 결과들(예: POLLWRBAND)을 **일반적인 “쓸 수 있다”라는 정보로 변환**합니다. 
 
-> - Linux 4.10 소스 코드에서 이 변환이 이루어지는 부분을 실제로 확인할 수 있다.
+> - Linux 4.10 소스 코드에서 이 변환이 이루어지는 부분을 실제로 확인할 수 있습니다.
 
-> **2. 파일 디스크립터가 sparse set인 경우에는 poll이 select보다 성능이 더 좋을 수 있다.**
+> **2. 파일 디스크립터가 sparse set인 경우에는 poll이 select보다 성능이 더 좋을 수 있습니다.**
 
 > > sparse set : 배열 안에 데이터들 중 필요한 데이터가 띄엄띄엄 있는 경우
 > > 
 
-> 이를 이해하려면 poll과 select의 함수 시그니처만 봐도 알 수 있다.
+> 이를 이해하려면 poll과 select의 함수 시그니처만 봐도 알 수 있습니다.
 
 > ```c
 > int ppoll(struct pollfd *fds, nfds_t nfds,
@@ -60,11 +59,11 @@
 >             const sigset_t *sigmask);
 > ```
 
-> **poll에서는 “내가 감시하고 싶은 파일 디스크립터는 1, 3, 8, 19 같은 것들이다”라고 명시적으로 전달한다(이게 pollfd 인자다).**
+> **poll에서는 “내가 감시하고 싶은 파일 디스크립터는 1, 3, 8, 19 같은 것들이다”라고 명시적으로 전달합니다(이게 pollfd 인자입니다).**
 
-> **반면 select에서는 “나는 총 19개의 파일 디스크립터를 감시할 것이다. 그리고 이 3개의 비트셋이 각각 읽기 / 쓰기 / 예외를 감시할 대상이다”라고 전달한다.**
+> **반면 select에서는 “나는 총 19개의 파일 디스크립터를 감시할 것이다. 그리고 이 3개의 비트셋이 각각 읽기 / 쓰기 / 예외를 감시할 대상이다”라고 전달합니다.**
 
-> 즉, select는 실제로 관심 있는 디스크립터가 4개뿐이더라도 **0부터 19까지 전부 순회**하게 된다.
+> 즉, select는 실제로 관심 있는 디스크립터가 4개뿐이더라도 **0부터 19까지 전부 순회**하게 됩니다.
 
 ---
 
@@ -76,11 +75,11 @@ for x in all_fds:
 		process_input(x)
 ```
 
-모든 fd를 순회하며 상태를 확인해야하니 당연히 CPU를 많이 사용할 것입니다. 
+모든 fd를 순회하며 상태를 확인해야 하니 당연히 CPU를 많이 사용할 것입니다. 
 
 ## Epoll (Event Poll)
 
-기존 Select / Poll의 한계를 극복하기 위해 만들어 졌습니다.
+기존 Select / Poll의 한계를 극복하기 위해 만들어졌습니다.
 
 - **상태 기반 (Stateful)**: 커널이 관찰 대상 FD의 정보를 기억하고 있습니다. 매번 전체 리스트를 유저 영역에서 커널 영역으로 복사할 필요가 없습니다.
 - **이벤트 기반 (Event-driven)**: 전체 FD를 순회하지 않고, 상태 변화가 발생한 FD만 반환합니다. (감시 대상 N개와 무관하게 동작)
@@ -90,7 +89,7 @@ for x in all_fds:
 > Epoll은 O(발생한 이벤트 수) 만큼의 시간 복잡도를 가집니다.
 > 
 
-그렇기에 Epoll은 Linux에서만 지원 됩니다. (물론 다른 OS에서도 다른 방식으로 지원 됩니다)
+그렇기에 Epoll은 Linux에서만 지원됩니다. (물론 다른 OS에서도 다른 방식으로 지원됩니다)
 
 ## Epoll의 흐름
 
@@ -108,7 +107,7 @@ for x in all_fds:
 #include <sys/epoll.h>
 
 int epoll_create(int size); // size는 힌트일 뿐, 리눅스 2.6.8 이후로는 무시됨
-//    성공시 epoll 파일 디스크립터, 실패시 -1 반환
+//    성공 시 epoll 파일 디스크립터, 실패 시 -1 반환
 ```
 
 ### **Step 2: `epoll_ctl(int epfd, int op, int fd, struct epoll_event *event)` - 관찰 대상 등록**
@@ -168,7 +167,7 @@ epoll_ctl(epfd, EPOLL_CTL_ADD, sockfd, &ev);
 
 epoll_wait는 감시 중인 디스크립터 중 하나라도 I/O가 가능한 상태가 될 때까지 블로킹됩니다.
 
-즉, 이 부분에서 실제 스레드가 대기 하게 되는 구간입니다.
+즉, 이 부분에서 실제 스레드가 대기하게 되는 구간입니다.
 
 **epoll_wait 동작 흐름**
 
